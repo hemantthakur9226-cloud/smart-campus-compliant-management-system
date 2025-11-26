@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Complaint Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>Smart Campus Login</h1>
+            <form id="loginForm">
+                <input type="text" id="loginId" placeholder="User ID" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <select id="userType" required>
+                    <option value="">Select User Type</option>
+                    <option value="student">Student</option>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="container" style="display:none;">
+        <header>
+            <h1>Smart Campus Complaint Management System</h1>
+            <div class="user-info">
+                <span id="welcomeUser"></span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <nav class="tabs" id="mainTabs">
+            <button class="tab-btn active" onclick="showTab('submit')">Submit Complaint</button>
+            <button class="tab-btn" onclick="showTab('view')">View Complaints</button>
+            <button class="tab-btn" onclick="showTab('history')" id="historyTab" style="display:none;">My History</button>
+            <button class="tab-btn" onclick="showTab('categories')" id="categoriesTab" style="display:none;">Categories</button>
+            <button class="tab-btn" onclick="showTab('admin')" id="adminTab" style="display:none;">Admin Panel</button>
+        </nav>
+
+        <!-- Submit Complaint Tab -->
+        <div id="submit" class="tab-content active">
+            <h2>Submit New Complaint</h2>
+            <form id="complaintForm">
+                <input type="text" id="studentId" placeholder="Student ID" required>
+                <input type="text" id="studentName" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Food Services">Food Services</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="Other">Other</option>
+                </select>
+                <textarea id="description" placeholder="Describe your complaint..." required></textarea>
+                <div class="file-upload">
+                    <label for="attachments">Attach Files (Images/PDF):</label>
+                    <input type="file" id="attachments" multiple accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload(event)">
+                    <div id="filePreview"></div>
+                </div>
+                <button type="submit">Submit Complaint</button>
+            </form>
+        </div>
+
+        <!-- View Complaints Tab -->
+        <div id="view" class="tab-content">
+            <h2>Track Your Complaints</h2>
+            <input type="text" id="searchId" placeholder="Enter Student ID to search">
+            <button onclick="searchComplaints()">Search</button>
+            <div id="complaintsDisplay"></div>
+        </div>
+
+        <!-- Student History Tab -->
+        <div id="history" class="tab-content">
+            <h2>My Complaint History</h2>
+            <div class="history-stats">
+                <div class="stat-card">
+                    <h3 id="totalComplaints">0</h3>
+                    <p>Total Complaints</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingComplaints">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="resolvedComplaints">0</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+            <div class="history-filters">
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <button onclick="filterHistory()">Filter</button>
+            </div>
+            <div id="historyDisplay"></div>
+        </div>
+
+        <!-- Categories Management Tab -->
+        <div id="categories" class="tab-content">
+            <h2>Complaint Categories</h2>
+            <div class="category-management">
+                <div class="add-category">
+                    <input type="text" id="newCategoryName" placeholder="Category Name">
+                    <input type="text" id="newCategoryDesc" placeholder="Description">
+                    <button onclick="addCategory()">Add Category</button>
+                </div>
+                <div id="categoriesList"></div>
+            </div>
+            <div class="category-stats">
+                <h3>Category Statistics</h3>
+                <div id="categoryStats"></div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Tab -->
+        <div id="admin" class="tab-content">
+            <h2>Admin Panel</h2>
+            <div class="admin-login" id="adminLogin">
+                <input type="password" id="adminPassword" placeholder="Admin Password">
+                <button onclick="adminLogin()">Login</button>
+            </div>
+            <div class="admin-panel" id="adminPanel" style="display:none;">
+                <div class="admin-filters">
+                    <select id="adminStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                    <select id="adminCategoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                    <button onclick="filterAdminComplaints()">Filter</button>
+                </div>
+                <h3>All Complaints</h3>
+                <div id="allComplaints"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Email.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
